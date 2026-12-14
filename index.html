@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Halaman penampil dokumen.">
+  <title>Dokumen</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: #f5f6f8;
+      color: #202124; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    header {
+      position: sticky; top: 0; z-index: 5; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px; padding: 12px 16px;
+      background: rgba(255,255,255,.96); border-bottom: 1px solid #e7e7e7;
+    }
+    h1 { font-size: 16px; margin: 0; font-weight: 600; }
+    .tools { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: 1px solid #d7dbe0; background: white; color: #202124;
+      border-radius: 9px; padding: 8px 12px; font-size: 14px; cursor: pointer;
+    }
+    button:focus-visible { outline: 3px solid #9cc4ff; outline-offset: 2px; }
+    main { padding: 18px 12px 32px; display: flex; justify-content: center; }
+    .viewer {
+      width: min(100%, 900px); overflow: auto; background: white;
+      border: 1px solid #e5e7eb; border-radius: 12px; padding: 8px;
+      box-shadow: 0 4px 18px rgba(0,0,0,.05); text-align: center;
+    }
+    img {
+      display: block; width: 100%; height: auto; max-width: none;
+      transform-origin: top center; margin: 0 auto;
+    }
+    .hint { color: #737780; font-size: 12px; text-align: center; margin: 12px 0 0; }
+    @media (max-width: 560px) {
+      header { align-items: flex-start; flex-direction: column; }
+      main { padding: 10px 6px 24px; }
+      .viewer { padding: 4px; border-radius: 8px; }
+      button { padding: 7px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Dokumen</h1>
+    <div class="tools" aria-label="Kontrol gambar">
+      <button type="button" id="minus" aria-label="Perkecil gambar">−</button>
+      <button type="button" id="plus" aria-label="Perbesar gambar">＋</button>
+      <button type="button" id="reset">Ukuran normal</button>
+      <button type="button" id="full">Layar penuh</button>
+    </div>
+  </header>
+  <main>
+    <section class="viewer" id="viewer">
+      <img id="document" src="dokumen.webp" alt="Foto dokumen yang diunggah">
+      <p class="hint">Gunakan tombol perbesar untuk membaca detail dokumen.</p>
+    </section>
+  </main>
+  <script>
+    const img = document.getElementById('document');
+    const viewer = document.getElementById('viewer');
+    let zoom = 1;
+    function applyZoom() {
+      img.style.width = (zoom * 100) + '%';
+    }
+    document.getElementById('plus').addEventListener('click', () => {
+      zoom = Math.min(zoom + 0.2, 3); applyZoom();
+    });
+    document.getElementById('minus').addEventListener('click', () => {
+      zoom = Math.max(zoom - 0.2, 0.4); applyZoom();
+    });
+    document.getElementById('reset').addEventListener('click', () => {
+      zoom = 1; applyZoom(); viewer.scrollTo({left: 0, top: 0, behavior: 'smooth'});
+    });
+    document.getElementById('full').addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement) await viewer.requestFullscreen();
+        else await document.exitFullscreen();
+      } catch (_) {}
+    });
+  </script>
+</body>
+</html>
